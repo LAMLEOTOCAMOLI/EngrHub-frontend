@@ -1,19 +1,34 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>ENGRHUB</title>
-<style>body{font-family:sans-serif;background:#0f172a;color:white;text-align:center;padding:20px}input{display:block;width:90%;max-width:350px;margin:10px auto;padding:12px;border-radius:10px;border:0}button{padding:12px 30px;border:0;border-radius:10px;background:#facc15;font-weight:bold} #msg{margin-top:15px;color:#facc15}</style></head>
-<body><h1>ENGRHUB</h1><p>Test Sign Up</p>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>ENGRHUB - Learn. Build. Earn.</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#0f172a;color:#fff}header{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;background:#020617}header b{font-size:22px;color:#facc15}.btn{background:#facc15;color:#000;padding:10px 18px;border:0;border-radius:20px;font-weight:bold}.hero{padding:40px 20px;text-align:center}.hero h1{font-size:36px;line-height:1.1}.hero h1 span{color:#facc15}.hero p{color:#cbd5e1}.card{background:#1e293b;margin:15px;padding:18px;border-radius:16px;text-align:left}.card h3{margin:0 0 5px}.card p{color:#94a3b8;font-size:14px}input,select{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:0}button{width:100%;padding:13px;border:0;border-radius:10px;background:#facc15;font-weight:bold;font-size:16px}#msg{text-align:center;color:#facc15;padding:10px}.grid{padding:0 15px 30px;max-width:500px;margin:auto}.tag{display:inline-block;background:#facc15;color:#000;font-size:12px;padding:4px 10px;border-radius:20px;font-weight:bold}footer{text-align:center;padding:20px;color:#64748b;font-size:13px}</style></head>
+<body>
+<header><b>ENGRHUB ⚙️</b><button class="btn" style="width:auto" onclick="document.getElementById('join').scrollIntoView()">Join Now</button></header>
+<div class="hero"><span class="tag">NIGERIA'S #1 ENGINEERING PLATFORM</span><h1>Learn. Build.<br><span>Earn as Engineer.</span></h1><p>Master Electrical, Mechanical, Civil, Computer & more — with practical courses, mentors & real jobs.</p></div>
+<div class="grid">
+<div class="card"><h3>⚡ Electrical Engineering</h3><p>Solar installation, Wiring, Inverter, CCTV, Automation</p><b style="color:#facc15">From ₦15,000</b></div>
+<div class="card"><h3>🏗️ Civil Engineering</h3><p>Building Design, AutoCAD, Site Supervision, Surveying</p><b style="color:#facc15">From ₦20,000</b></div>
+<div class="card"><h3>🔧 Mechanical Engineering</h3><p>HVAC, Welding, Plumbing, Generator Repair</p><b style="color:#facc15">From ₦15,000</b></div>
+<div class="card"><h3>💻 Computer / Software</h3><p>Web Dev, App Dev, AI, Data, Cybersecurity</p><b style="color:#facc15">From ₦25,000</b></div>
+<div class="card" id="join"><h2>Create Your Free Account</h2>
 <input id="name" placeholder="Full Name">
+<input id="phone" placeholder="Phone e.g 080...">
 <input id="email" placeholder="Email">
 <input id="pass" type="password" placeholder="Password">
-<button onclick="signup()">Sign Up</button>
+<select id="role"><option value="learner">I want to Learn</option><option value="teacher">I want to Teach</option></select>
+<button onclick="signup()">Create Account — It's Free</button>
 <div id="msg"></div>
+<p style="text-align:center;font-size:13px;color:#94a3b8">Already have account? <a href="#" onclick="login();return false" style="color:#facc15">Login here</a></p>
+</div>
+</div>
+<footer>© 2026 ENGRHUB • Created by Amusan Oluwatosin • Abuja, Nigeria</footer>
 <script>
 const API="https://engrhub-backend-production.up.railway.app";
 async function signup(){
- document.getElementById('msg').innerText='Trying... please wait';
- try{
-  const r=await fetch(API+"/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById('name').value,email:document.getElementById('email').value,password:document.getElementById('pass').value})});
-  const d=await r.json();
-  document.getElementById('msg').innerText='Status:'+r.status+' - '+(d.message||d.error||JSON.stringify(d));
- }catch(e){ document.getElementById('msg').innerText='ERROR: '+e.message; }
+ let n=document.getElementById('name').value,e=document.getElementById('email').value,p=document.getElementById('pass').value,ph=document.getElementById('phone').value,ro=document.getElementById('role').value;
+ document.getElementById('msg').innerText='Creating account...';
+ try{let r=await fetch(API+"/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,email:e,password:p,phone:ph,role:ro})});let d=await r.json();document.getElementById('msg').innerText=d.message||d.error||('Status: '+r.status);}catch(err){document.getElementById('msg').innerText='Error: '+err.message}
+}
+async function login(){
+ let e=prompt("Enter Email"),p=prompt("Enter Password"); if(!e||!p) return;
+ let r=await fetch(API+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:e,password:p})});let d=await r.json();alert(d.message||d.error||JSON.stringify(d));
 }
 </script></body></html>
